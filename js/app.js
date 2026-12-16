@@ -428,7 +428,7 @@ function renderList(rowsCalc, alloc) {
     }
     // アメブの合計が上限を超える行の手前に、境目の線を出す
     if (boosted <= cap && boosted + r.boost > cap) {
-      kids.push(h("div", { class: "cutline boostcut", text: `▼ ここから先はアメブ上限(${fmt(cap)}個)超え。使えるのはあと ${fmt(cap - boosted)}個` }));
+      kids.push(h("div", { class: "cutline boostcut", text: `▼ ここからアメブ${fmt(cap)}個超え(残り ${fmt(cap - boosted)}個)` }));
     }
     boosted += r.boost;
     const used = r.boost + r.mini + r.normal;
