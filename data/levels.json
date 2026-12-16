@@ -1,0 +1,350 @@
+{
+ "source": "wikiwiki.jp/poke_sleep 育成/レベル (Ver.3.6.0, 2026-11-17 版)",
+ "levels": {
+  "2": {
+   "exp": 54,
+   "cum": 54,
+   "shardPerCandy": 14
+  },
+  "3": {
+   "exp": 71,
+   "cum": 125,
+   "shardPerCandy": 18
+  },
+  "4": {
+   "exp": 108,
+   "cum": 233,
+   "shardPerCandy": 22
+  },
+  "5": {
+   "exp": 128,
+   "cum": 361,
+   "shardPerCandy": 27
+  },
+  "6": {
+   "exp": 164,
+   "cum": 525,
+   "shardPerCandy": 30
+  },
+  "7": {
+   "exp": 202,
+   "cum": 727,
+   "shardPerCandy": 34
+  },
+  "8": {
+   "exp": 244,
+   "cum": 971,
+   "shardPerCandy": 39
+  },
+  "9": {
+   "exp": 274,
+   "cum": 1245,
+   "shardPerCandy": 44
+  },
+  "10": {
+   "exp": 315,
+   "cum": 1560,
+   "shardPerCandy": 48
+  },
+  "11": {
+   "exp": 345,
+   "cum": 1905,
+   "shardPerCandy": 50
+  },
+  "12": {
+   "exp": 376,
+   "cum": 2281,
+   "shardPerCandy": 52
+  },
+  "13": {
+   "exp": 407,
+   "cum": 2688,
+   "shardPerCandy": 53
+  },
+  "14": {
+   "exp": 419,
+   "cum": 3107,
+   "shardPerCandy": 56
+  },
+  "15": {
+   "exp": 429,
+   "cum": 3536,
+   "shardPerCandy": 59
+  },
+  "16": {
+   "exp": 440,
+   "cum": 3976,
+   "shardPerCandy": 62
+  },
+  "17": {
+   "exp": 454,
+   "cum": 4430,
+   "shardPerCandy": 66
+  },
+  "18": {
+   "exp": 469,
+   "cum": 4899,
+   "shardPerCandy": 68
+  },
+  "19": {
+   "exp": 483,
+   "cum": 5382,
+   "shardPerCandy": 71
+  },
+  "20": {
+   "exp": 497,
+   "cum": 5879,
+   "shardPerCandy": 74
+  },
+  "21": {
+   "exp": 515,
+   "cum": 6394,
+   "shardPerCandy": 78
+  },
+  "22": {
+   "exp": 537,
+   "cum": 6931,
+   "shardPerCandy": 81
+  },
+  "23": {
+   "exp": 558,
+   "cum": 7489,
+   "shardPerCandy": 85
+  },
+  "24": {
+   "exp": 579,
+   "cum": 8068,
+   "shardPerCandy": 88
+  },
+  "25": {
+   "exp": 600,
+   "cum": 8668,
+   "shardPerCandy": 92
+  },
+  "26": {
+   "exp": 622,
+   "cum": 9290,
+   "shardPerCandy": 95
+  },
+  "27": {
+   "exp": 643,
+   "cum": 9933,
+   "shardPerCandy": 100
+  },
+  "28": {
+   "exp": 665,
+   "cum": 10598,
+   "shardPerCandy": 105
+  },
+  "29": {
+   "exp": 686,
+   "cum": 11284,
+   "shardPerCandy": 111
+  },
+  "30": {
+   "exp": 708,
+   "cum": 11992,
+   "shardPerCandy": 117
+  },
+  "31": {
+   "exp": 729,
+   "cum": 12721,
+   "shardPerCandy": 122
+  },
+  "32": {
+   "exp": 748,
+   "cum": 13469,
+   "shardPerCandy": 126
+  },
+  "33": {
+   "exp": 766,
+   "cum": 14235,
+   "shardPerCandy": 130
+  },
+  "34": {
+   "exp": 785,
+   "cum": 15020,
+   "shardPerCandy": 136
+  },
+  "35": {
+   "exp": 803,
+   "cum": 15823,
+   "shardPerCandy": 143
+  },
+  "36": {
+   "exp": 821,
+   "cum": 16644,
+   "shardPerCandy": 151
+  },
+  "37": {
+   "exp": 839,
+   "cum": 17483,
+   "shardPerCandy": 160
+  },
+  "38": {
+   "exp": 857,
+   "cum": 18340,
+   "shardPerCandy": 167
+  },
+  "39": {
+   "exp": 875,
+   "cum": 19215,
+   "shardPerCandy": 174
+  },
+  "40": {
+   "exp": 893,
+   "cum": 20108,
+   "shardPerCandy": 184
+  },
+  "41": {
+   "exp": 910,
+   "cum": 21018,
+   "shardPerCandy": 192
+  },
+  "42": {
+   "exp": 928,
+   "cum": 21946,
+   "shardPerCandy": 201
+  },
+  "43": {
+   "exp": 945,
+   "cum": 22891,
+   "shardPerCandy": 211
+  },
+  "44": {
+   "exp": 963,
+   "cum": 23854,
+   "shardPerCandy": 221
+  },
+  "45": {
+   "exp": 980,
+   "cum": 24834,
+   "shardPerCandy": 227
+  },
+  "46": {
+   "exp": 997,
+   "cum": 25831,
+   "shardPerCandy": 236
+  },
+  "47": {
+   "exp": 1015,
+   "cum": 26846,
+   "shardPerCandy": 250
+  },
+  "48": {
+   "exp": 1032,
+   "cum": 27878,
+   "shardPerCandy": 264
+  },
+  "49": {
+   "exp": 1049,
+   "cum": 28927,
+   "shardPerCandy": 279
+  },
+  "50": {
+   "exp": 1066,
+   "cum": 29993,
+   "shardPerCandy": 295
+  },
+  "51": {
+   "exp": 1362,
+   "cum": 31355,
+   "shardPerCandy": 309
+  },
+  "52": {
+   "exp": 1562,
+   "cum": 32917,
+   "shardPerCandy": 323
+  },
+  "53": {
+   "exp": 1747,
+   "cum": 34664,
+   "shardPerCandy": 338
+  },
+  "54": {
+   "exp": 1946,
+   "cum": 36610,
+   "shardPerCandy": 356
+  },
+  "55": {
+   "exp": 2195,
+   "cum": 38805,
+   "shardPerCandy": 372
+  },
+  "56": {
+   "exp": 2279,
+   "cum": 41084,
+   "shardPerCandy": 391
+  },
+  "57": {
+   "exp": 2404,
+   "cum": 43488,
+   "shardPerCandy": 437
+  },
+  "58": {
+   "exp": 2533,
+   "cum": 46021,
+   "shardPerCandy": 486
+  },
+  "59": {
+   "exp": 2666,
+   "cum": 48687,
+   "shardPerCandy": 538
+  },
+  "60": {
+   "exp": 2806,
+   "cum": 51493,
+   "shardPerCandy": 593
+  },
+  "61": {
+   "exp": 2865,
+   "cum": 54358,
+   "shardPerCandy": 651
+  },
+  "62": {
+   "exp": 2922,
+   "cum": 57280,
+   "shardPerCandy": 698
+  },
+  "63": {
+   "exp": 2977,
+   "cum": 60257,
+   "shardPerCandy": 750
+  },
+  "64": {
+   "exp": 3029,
+   "cum": 63286,
+   "shardPerCandy": 804
+  },
+  "65": {
+   "exp": 3077,
+   "cum": 66363,
+   "shardPerCandy": 866
+  },
+  "66": {
+   "exp": 3095,
+   "cum": 69458,
+   "shardPerCandy": 932
+  },
+  "67": {
+   "exp": 3116,
+   "cum": 72574,
+   "shardPerCandy": 1004
+  },
+  "68": {
+   "exp": 3144,
+   "cum": 75718,
+   "shardPerCandy": 1084
+  },
+  "69": {
+   "exp": 3189,
+   "cum": 78907,
+   "shardPerCandy": 1173
+  },
+  "70": {
+   "exp": 3255,
+   "cum": 82162,
+   "shardPerCandy": 1272
+  }
+ }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html data-theme="zunda" lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<!-- ホーム画面に追加したとき: アイコン・バーなし表示(manifest.webmanifest / icon-180.png / icon-512.png) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="アメ配分">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f6fb">
+<title>SleepCandyPlanner - ポケスリ アメ配分プランナー</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="titlerow">
+    <h1>アメ配分プランナー</h1>
+    <button type="button" id="btnHelp" class="helpbtn">？使い方</button>
+  </div>
+  <div class="owned">
+    <label for="ownedShards">所持ゆめのかけら</label>
+    <input id="ownedShards" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+  </div>
+  <div id="summary" class="summary" aria-live="polite"></div>
+</header>
+
+<main>
+  <div id="warnings"></div>
+
+  <div id="rows"></div>
+  <button type="button" id="btnEasy" class="add primary">✨ お手軽設定<small>スクショをまとめて登録して配分</small></button>
+  <div class="actions">
+    <button type="button" id="btnAuto" class="add">おまかせ配分</button>
+    <label class="btn add" id="ocrBtn">📷 読み取り<input id="fileOcr" type="file" accept="image/*" multiple hidden></label>
+    <button type="button" id="btnAdd" class="add">＋ 追加</button>
+  </div>
+  <button type="button" id="btnSample" class="samplelink">❓ どの画面をスクショすればいい?</button>
+  <dialog id="sampleDialog">
+    <h2>スクショする画面</h2>
+    <p class="hint pickonly">下のボタンを押すと、写真を選ぶメニューが開きます。「フォトライブラリ」から、撮ったスクショを選んでください。<br><b>画像はこの端末の中だけで読み取り、どこにも送りません。</b></p>
+    <p class="hint">ゲームでポケモンを1匹開いた画面の<b>いちばん上</b>を、そのまま撮ってください(下にスクロールしない状態)。</p>
+    <!-- 画面の配置をまねた自作の図(ゲームの画像は使わない) -->
+    <div class="sample" role="img" aria-label="スクショの見本。タイプ、レベルと呼び名、アメの名前と数が写っている画面">
+      <div class="s-row s-top"><span class="s-sp">SP 1,234</span><span class="s-mark"><i>1</i><span class="s-type">●</span>タイプ</span></div>
+      <div class="s-art">ポケモンの絵</div>
+      <div class="s-mark s-name"><i>2</i><b class="s-lv">Lv. 25</b> <b>呼び名</b></div>
+      <div class="s-row">
+        <div class="s-mark s-candy"><i>3</i><small>〇〇のアメ</small><b>🍬 123</b></div>
+        <div class="s-exp"><small>あと EXP</small><b>456</b></div>
+      </div>
+      <div class="s-btn">レベルアップ</div>
+    </div>
+    <ol class="s-legend">
+      <li>タイプ(地方のすがたの見分けに使います)</li>
+      <li>レベルと呼び名</li>
+      <li>アメの名前と、持っている数</li>
+    </ol>
+    <p class="hint">何匹ぶんかを、まとめて選べます。性格は、読み取り後の確認画面で選んでください。</p>
+    <div class="ocr-actions">
+      <button type="button" id="sampleClose">閉じる</button>
+      <button type="button" id="samplePick" class="primary pickonly">スクショを選ぶ</button>
+    </div>
+  </dialog>
+  <dialog id="helpDialog">
+    <h2>使い方</h2>
+    <ol class="help">
+      <li><b>ゆめのかけら:</b> いちばん上の欄に、持っている数を入れます。</li>
+      <li><b>登録:</b> 「✨ お手軽設定」でスクショをまとめて選ぶと、登録と配分ができます。<br>
+        <button type="button" id="helpSample" class="samplelink">❓ どの画面をスクショすればいい?</button></li>
+      <li><b>順番:</b> 番号は優先順位です。上の子から、かけらとアメを使います。≡ をつまむか、カードを長押しすると入れ替えられます。</li>
+      <li><b>数字の見方:</b> <span class="k-boost">アメブ</span>と<span class="k-normal">通常</span>は使うアメの個数、<span class="k-short">不足</span>は足りない個数です。ゲージの色も同じです。</li>
+      <li><b>調整:</b> カードの下の帯を押すと、目標Lvと、アメブを使うLvを変えられます。</li>
+      <li><b>読み間違いを直す:</b> 調整の中の「⚙ このポケモンの初期値設定」で直します。</li>
+    </ol>
+    <p class="hint">下のボタン: 「おまかせ配分」は配分のやり直し、「読み取り」は登録だけ、「＋ 追加」は手入力です。</p>
+    <p class="hint">データは、この端末の中だけに保存されます。</p>
+    <div class="ocr-actions">
+      <button type="button" id="helpClose" class="primary">閉じる</button>
+    </div>
+  </dialog>
+  <datalist id="ocrNames"></datalist>
+  <dialog id="shardsDialog">
+    <h2>所持ゆめのかけらを入力</h2>
+    <p class="hint">配分の計算に使います。ゲーム画面の所持数を入力してください。あとから上の欄で変更できます。</p>
+    <input id="shardsInput" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 1,000,000">
+    <div class="ocr-actions">
+      <button type="button" id="shardsLater">あとで</button>
+      <button type="button" id="shardsOk" class="primary">決定</button>
+    </div>
+  </dialog>
+  <dialog id="ocrDialog">
+    <h2>読み取り結果の確認</h2>
+    <p class="hint">文字認識は間違えることがあります。内容を確認して、必要なら直してください。</p>
+    <p class="hint">上の欄は画面の名前です。進化後の子は、「アメの種類」の下の候補から選んでください。</p>
+    <div id="ocrCards"></div>
+    <div class="ocr-actions">
+      <button type="button" id="ocrCancel">キャンセル</button>
+      <button type="button" id="ocrApply" class="primary">この内容で登録</button>
+    </div>
+  </dialog>
+
+  <dialog id="rowDialog">
+    <h2>⚙ このポケモンの初期値設定</h2>
+    <p class="hint">読み取りで自動入力されます。ふだんは触らなくて大丈夫です。</p>
+    <div id="rowDialogBody"></div>
+    <div class="ocr-actions">
+      <button type="button" id="rowClose" class="primary">閉じる</button>
+    </div>
+  </dialog>
+
+  <details class="panel" id="bulkPanel">
+    <summary>設定・データ管理</summary>
+    <div class="panel-body">
+      <p class="hint">見た目</p>
+      <div class="seg" id="themeSeg" role="group" aria-label="見た目">
+        <button type="button" data-theme-name="zunda">ずんだ</button>
+        <button type="button" data-theme-name="midnight">ミッドナイト</button>
+        <button type="button" data-theme-name="sakura">さくら</button>
+      </div>
+      <p class="hint" hidden>配分モードを押すと、全ポケモンの「アメブ(またはミニ)」と「通常」の個数が、目標Lvに届く数で自動入力されます(あとから1個ずつ変更できます)。</p>
+      <p class="hint">自動配分で使うブースト:</p>
+      <div class="seg" id="boostKind" role="group" aria-label="使うブーストの種類">
+        <button type="button" data-kind="boost">アメブースト</button>
+        <button type="button" data-kind="mini">ミニアメブースト</button>
+      </div>
+      <div class="modes" id="bulkModes" hidden></div>
+      <hr>
+      <div class="settings">
+        <label>自動配分でアメブを使う範囲 <select id="setBoostMode">
+          <option value="boostTo50">Lv50まで</option>
+          <option value="boostTo30">Lv30まで</option>
+          <option value="boostMax">目標Lvまで(最大)</option>
+          <option value="none">使わない</option>
+        </select></label>
+        <label>アメブ上限(全体) <input id="setBoostCap" type="number" min="0" step="1" inputmode="numeric"></label>
+      </div>
+      <hr>
+      <div class="io">
+        <button type="button" id="btnPreset" data-dev-only>プリセットを読み込む(開発用)</button>
+        <button type="button" id="btnExport">データを書き出す(JSON)</button>
+        <label class="btn">データを読み込む<input id="fileImport" type="file" accept="application/json,.json" hidden></label>
+        <button type="button" id="btnLogExport" data-dev-only>入力ログを書き出す(開発用)</button>
+        <button type="button" id="btnLogClear" data-dev-only>入力ログを消す(開発用)</button>
+        <button type="button" id="btnReset" class="danger">すべて初期化</button>
+      </div>
+    </div>
+  </details>
+
+  <p class="foot">データはこの端末のブラウザ内にだけ保存されます。数値は wikiwiki.jp/poke_sleep(2026-11-17版)を元にしています。</p>
+</main>
+
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/update.js"></script>
+</body>
+</html>
