@@ -543,7 +543,8 @@ function setBoostUntil(r, until) {
 }
 
 // 画面上部の「アメブを上限のうち何個使うか」
-const boostSpan = (t) => h("span", { class: t.over ? "boostsum over" : "boostsum" }, "アメブ ", h("b", { text: fmt(t.total) }), ` / ${fmt(t.cap)} 個`);
+const boostSpan = (t) => h("span", { class: t.over ? "boostsum over" : "boostsum" }, "アメブ ", h("b", { text: fmt(t.total) }), ` / ${fmt(t.cap)} 個`,
+  t.over ? h("b", { class: "overby", text: `⚠ ${fmt(t.over)}個オーバー` }) : null);
 
 // ---------- 再計算・表示更新 ----------
 function refresh() {

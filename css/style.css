@@ -143,7 +143,10 @@ input.miss { border-color: var(--ng); background: var(--ngbg); }
 .rowctl select { padding: 4px 8px; font-size: .9rem; }
 .upto { color: #d63a7f; }
 .boostsum { color: var(--t-boost); font-weight: 700; }
-.boostsum.over { color: var(--ng); }
+/* 上限を超えたら、薄い赤の枠で囲み、出たときに3回だけやわらかく点滅させる(テーマの色より優先) */
+.boostsum.over, html[data-theme] .top .boostsum.over { background: #fdecea; color: #b3261e; border: 2px solid #e57373; border-radius: 10px; padding: 1px 8px; animation: overblink 1.6s ease-in-out 3; }
+.boostsum .overby { margin-left: 8px; }
+@keyframes overblink { 50% { background: #f8c9c5; } }
 /* 一覧のカード(ふだんは閉じた状態。「調整」で選択欄と内訳を開く) */
 .itemcard { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
 .itemcard.ok { border-left-color: var(--ok); } .itemcard.ng { border-left-color: var(--ng); } .itemcard.warn { border-left-color: var(--warn); }
@@ -212,7 +215,6 @@ html[data-theme="midnight"] .top { background: linear-gradient(160deg, #1b2150, 
 html[data-theme="midnight"] .top h1::before { content: "☽ "; color: #ffd66b; }
 html[data-theme="midnight"] .top .owned label, html[data-theme="midnight"] .top .summary, html[data-theme="midnight"] .top .summary .muted { color: #dfe1ff; }
 html[data-theme="midnight"] .top .boostsum { color: #ffb3d4; }
-html[data-theme="midnight"] .top .boostsum.over { color: #ff9a92; }
 html[data-theme="midnight"] .itemcard { box-shadow: 0 6px 0 rgba(0,0,0,.18); }
 html[data-theme="midnight"] #btnEasy { background: #ffd66b; color: #3b2f00; border: 0; box-shadow: 0 4px 0 #c79a1f; }
 html[data-theme="midnight"] main > .foot, html[data-theme="midnight"] .empty { color: #c9ccf0; }
