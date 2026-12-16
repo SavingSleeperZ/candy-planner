@@ -206,6 +206,12 @@ function numInput(row, key, min, max, extra = {}) {
   return el;
 }
 
+// showModal は最初のボタンを選択状態にする(押し込まれたように見える)ので、枠そのものに選択を移す
+function openDialog(dlg) {
+  dlg.showModal();
+  dlg.focus();
+}
+
 // ---------- このポケモンの初期値設定(歯車) ----------
 // 読み取りで自動入力される値。ふだんは触らないので、一覧の「調整」内の歯車から開く
 function openSettings(row) {
@@ -288,7 +294,7 @@ function openSettings(row) {
     evoChips,
     h("div", { class: "r2" }, field("EXPタイプ", exp)),
     h("label", { class: "f wide" }, "アメの種類(同じ系統で所持アメを共有)", candyType));
-  dlg.showModal();
+  openDialog(dlg);
   if (!row.name) name.focus();
 }
 
@@ -684,13 +690,13 @@ let afterShards = null; // かけら入力後に続ける処理
 function askShards(next = null) {
   afterShards = next;
   $("#shardsInput").value = "";
-  $("#shardsDialog").showModal();
+  openDialog($("#shardsDialog"));
 }
 // スクショの見本。pick: このあと写真を選ぶ流れのときは「スクショを選ぶ」ボタンと説明を出す
 function showSample(pick = false) {
   const dlg = $("#sampleDialog");
   dlg.classList.toggle("picking", pick);
-  dlg.showModal();
+  openDialog(dlg);
 }
 function initEasy() {
   const dlg = $("#shardsDialog");
@@ -888,7 +894,7 @@ function initOcr() {
       h("p", { class: "muted", text: "初回は読み取り用データ(約40MB)の読み込みで時間がかかります" }),
       stage));
     $("#ocrApply").disabled = true;
-    dlg.showModal();
+    openDialog(dlg);
     try {
       const done = [];
       for (const [i, f] of files.entries()) {
@@ -1040,7 +1046,7 @@ async function main() {
   $("#rowClose").addEventListener("click", () => $("#rowDialog").close());
   $("#btnSample").addEventListener("click", () => showSample());
   $("#sampleClose").addEventListener("click", () => $("#sampleDialog").close());
-  $("#btnHelp").addEventListener("click", () => $("#helpDialog").showModal());
+  $("#btnHelp").addEventListener("click", () => openDialog($("#helpDialog")));
   $("#helpClose").addEventListener("click", () => $("#helpDialog").close());
   $("#helpSample").addEventListener("click", () => showSample()); // 使い方の上に重ねて開く
   initEasy();

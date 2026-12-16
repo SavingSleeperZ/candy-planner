@@ -262,3 +262,5 @@ html:not([data-dev]) [data-dev-only] { display: none !important; }
 .help { margin: 6px 0 8px; padding-left: 1.4em; font-size: .88rem; display: grid; gap: 8px; }
 .help .samplelink { margin: 2px 0 0; padding: 4px 0; }
 dialog:not(.picking) .pickonly { display: none; }
+/* 画面を開いたとき、最初のボタンが選ばれた見た目にならないように、枠そのものを選択先にする */
+dialog:focus, dialog:focus-visible { outline: none; }

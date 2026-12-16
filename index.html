@@ -39,7 +39,7 @@
     <button type="button" id="btnAdd" class="add">＋ 追加</button>
   </div>
   <button type="button" id="btnSample" class="samplelink">❓ どの画面をスクショすればいい?</button>
-  <dialog id="sampleDialog">
+  <dialog id="sampleDialog" tabindex="-1">
     <h2>スクショする画面</h2>
     <p class="hint pickonly">下のボタンを押すと、写真を選ぶメニューが開きます。「フォトライブラリ」から、撮ったスクショを選んでください。<br><b>画像はこの端末の中だけで読み取り、どこにも送りません。</b></p>
     <p class="hint">ゲームでポケモンを1匹開いた画面の<b>いちばん上</b>を、そのまま撮ってください(下にスクロールしない状態)。</p>
@@ -65,7 +65,7 @@
       <button type="button" id="samplePick" class="primary pickonly">スクショを選ぶ</button>
     </div>
   </dialog>
-  <dialog id="helpDialog">
+  <dialog id="helpDialog" tabindex="-1">
     <h2>使い方</h2>
     <ol class="help">
       <li><b>ゆめのかけら:</b> いちばん上の欄に、持っている数を入れます。</li>
@@ -83,7 +83,7 @@
     </div>
   </dialog>
   <datalist id="ocrNames"></datalist>
-  <dialog id="shardsDialog">
+  <dialog id="shardsDialog" tabindex="-1">
     <h2>所持ゆめのかけらを入力</h2>
     <p class="hint">配分の計算に使います。ゲーム画面の所持数を入力してください。あとから上の欄で変更できます。</p>
     <input id="shardsInput" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 1,000,000">
@@ -92,7 +92,7 @@
       <button type="button" id="shardsOk" class="primary">決定</button>
     </div>
   </dialog>
-  <dialog id="ocrDialog">
+  <dialog id="ocrDialog" tabindex="-1">
     <h2>読み取り結果の確認</h2>
     <p class="hint">文字認識は間違えることがあります。内容を確認して、必要なら直してください。</p>
     <p class="hint">上の欄は画面の名前です。進化後の子は、「アメの種類」の下の候補から選んでください。</p>
@@ -103,7 +103,7 @@
     </div>
   </dialog>
 
-  <dialog id="rowDialog">
+  <dialog id="rowDialog" tabindex="-1">
     <h2>⚙ このポケモンの初期値設定</h2>
     <p class="hint">読み取りで自動入力されます。ふだんは触らなくて大丈夫です。</p>
     <div id="rowDialogBody"></div>
