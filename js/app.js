@@ -526,11 +526,16 @@ function boostSelect(r) {
     ? engine.simulate({ startLv: r.startLv, expType: r.expType, nature: r.nature, plan: { boost: r.boost, mini: r.mini, normal: 0 } }).endLv
     : 0;
   const levels = [];
-  for (let lv = r.startLv + 1; lv <= r.targetLv; lv++) levels.push(lv); // 1刻み
+  // 使えるアメを全部アメブに回して届くLv。それより上は選択肢に出さず、最後に理由を1行だけ出す
+  const room = usable(r);
+  const reach = room === Infinity ? r.targetLv
+    : engine.simulate({ startLv: r.startLv, expType: r.expType, nature: r.nature, plan: { boost: 0, mini: 0, normal: 0, [state.settings.boostKind]: room } }).endLv;
+  for (let lv = r.startLv + 1; lv <= Math.min(reach, r.targetLv); lv++) levels.push(lv); // 1刻み
   if (now && !levels.includes(now)) levels.push(now);
   const sel = h("select", { "aria-label": "アメブを使うレベル" },
     h("option", { value: "0", text: "使わない" }),
-    ...levels.sort((a, b) => a - b).map((lv) => h("option", { value: String(lv), text: `Lv${lv}まで` })));
+    ...levels.sort((a, b) => a - b).map((lv) => h("option", { value: String(lv), text: `Lv${lv}まで` })),
+    reach < r.targetLv ? h("option", { disabled: "", text: `Lv${reach + 1}以降はアメ不足` }) : null);
   sel.value = String(now);
   sel.addEventListener("change", () => setBoostUntil(r, Number(sel.value)));
   return h("label", { class: "upto" }, state.settings.boostKind === "mini" ? "ミニアメブ" : "アメブ", sel);
