@@ -264,3 +264,5 @@ html:not([data-dev]) [data-dev-only] { display: none !important; }
 dialog:not(.picking) .pickonly { display: none; }
 /* 画面を開いたとき、最初のボタンが選ばれた見た目にならないように、枠そのものを選択先にする */
 dialog:focus, dialog:focus-visible { outline: none; }
+/* 画面内の下のボタンは、左右とも同じ見た目(濃い色だと、選ばれている・押し込まれたように見える) */
+.ocr-actions button.primary { background: var(--btn); color: var(--btntext); border-color: var(--btnline); box-shadow: 0 2px 0 var(--btnline); }
