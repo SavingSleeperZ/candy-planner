@@ -1,14 +1,15 @@
 // ホーム画面のアプリは、戻っても前の画面がそのまま再開される。
-// 戻ったときにファイルの更新日時を調べ、変わっていれば「更新する」ボタンを出す(勝手には読み直さない)。
+// 戻ったときにファイルの中身を調べ、変わっていれば「更新する」ボタンを出す(勝手には読み直さない)。
+// 更新日時や ETag は使わない: GitHub Pages は同じ中身でも配信サーバーごとに値が違い、誤って出る
 const FILES = ["index.html", "css/style.css", "js/app.js", "js/calc.js", "js/ocr.js", "js/nickocr.js", "js/search.js", "js/update.js", "data/pokemon.json", "data/levels.json"];
 
 async function stamp() {
   const list = await Promise.all(FILES.map(async (f) => {
-    const r = await fetch(f, { method: "HEAD", cache: "no-store" });
+    const r = await fetch(f, { cache: "no-cache" }); // 毎回サーバーに確認する(同じなら本体は送られない)
     if (!r.ok) throw new Error(f);
-    return r.headers.get("last-modified") ?? r.headers.get("etag") ?? "";
+    return r.text();
   }));
-  return list.join("|");
+  return list.join("\0");
 }
 
 let loaded = null; // このページを開いた時点の版
@@ -19,7 +20,7 @@ async function check() {
   try {
     const now = await stamp();
     if (loaded === null) { loaded = now; return; }
-    if (now === loaded) return;
+    if (now === loaded || shown) return; // shown: 調べている間に別の確認が先に出した
   } catch {
     return; // 圏外やサーバー停止中は何もしない
   }
