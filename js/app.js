@@ -393,6 +393,8 @@ function renderList(rowsCalc, alloc) {
   if (!box || drag) return; // ドラッグ中は作り直さない
   const owned = state.settings.ownedShards;
   let cutShown = false;
+  const cap = state.settings.boostCap;
+  let boosted = 0; // 上の行から順に足したアメブの数
   const kids = [];
   rowsCalc.forEach(({ r, c }, i) => {
     const a = alloc.rows[i];
@@ -400,6 +402,11 @@ function renderList(rowsCalc, alloc) {
       cutShown = true;
       kids.push(h("div", { class: "cutline", text: "▼ ここから先は、所持かけらでは足りません" }));
     }
+    // アメブの合計が上限を超える行の手前に、境目の線を出す
+    if (boosted <= cap && boosted + r.boost > cap) {
+      kids.push(h("div", { class: "cutline boostcut", text: `▼ ここから先はアメブ上限(${fmt(cap)}個)超え。使えるのはあと ${fmt(cap - boosted)}個` }));
+    }
+    boosted += r.boost;
     const used = r.boost + r.mini + r.normal;
     // タグ: かけらが足りない → 「かけら不足」、アメが足りず目標に届かない → 「アメ不足」(個数が未入力なら「未設定」)
     const [state_, label] = !a.ok ? ["ng", "かけら不足"] : c.reached ? ["ok", "OK"] : ["warn", used === 0 && r.owned !== 0 ? "未設定" : "アメ不足"];

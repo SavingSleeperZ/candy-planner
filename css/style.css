@@ -145,6 +145,8 @@ input.miss { border-color: var(--ng); background: var(--ngbg); }
 .boostsum { color: var(--t-boost); font-weight: 700; }
 /* 上限を超えたら、薄い赤の枠で囲み、出たときに3回だけやわらかく点滅させる(テーマの色より優先) */
 .boostsum.over, html[data-theme] .top .boostsum.over { background: #fdecea; color: #b3261e; border: 2px solid #e57373; border-radius: 10px; padding: 1px 8px; animation: overblink 1.6s ease-in-out 3; }
+.cutline.boostcut { color: #d63a7f; border-top-color: #d63a7f; font-weight: 700; }
+html[data-theme="midnight"] .cutline.boostcut { color: #ffb3d4; border-top-color: #ffb3d4; }
 .boostsum .overby { margin-left: 8px; }
 @keyframes overblink { 50% { background: #f8c9c5; } }
 /* 一覧のカード(ふだんは閉じた状態。「調整」で選択欄と内訳を開く) */
