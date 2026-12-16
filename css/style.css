@@ -237,6 +237,7 @@ html:not([data-dev]) [data-dev-only] { display: none !important; }
 .uses b { font-size: 1.1rem; }
 .item .side { display: grid; justify-items: center; gap: 4px; flex: none; }
 .item .morebar { grid-column: 1 / -1; margin: 2px -10px 0; padding: 5px 0; text-align: center; font-size: .76rem; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--accent) 32%, var(--card)); border-top: 1px solid var(--accent); }
+.item .morebar i { font-style: normal; font-size: .84rem; line-height: 1; vertical-align: -1px; }
 .itemcard:not(.open) .lvgauge .marks { visibility: hidden; }
 .facts { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .85rem; font-weight: 700; }
 /* 並べ替えのつまみ */

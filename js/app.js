@@ -430,7 +430,7 @@ function renderList(rowsCalc, alloc) {
             h("span", { class: "k-normal" }, "通常 ", h("b", { text: fmt(r.normal) })),
             g.short > 0 ? h("span", { class: "k-short" }, "不足 ", h("b", { text: fmt(g.short) })) : null),
         // カードが開くことが分かるように、下端に帯を出す
-        h("span", { class: "morebar", text: open ? "閉じる ▴" : "調整・くわしく ▾" }));
+        h("span", { class: "morebar" }, open ? "閉じる " : "調整する ", h("i", { text: open ? "▲" : "▼" })));
     const card = h("div", { class: `itemcard ${state_}${open ? " open" : ""}`, "data-id": r.id },
       main,
       open ? h("div", { class: "adjpanel" },
@@ -460,17 +460,24 @@ function renderList(rowsCalc, alloc) {
 function markedGauge(r, c, g, boostLv) {
   const marks = [];
   // 左の目印は「50▼」、右の目印は「▼55」にして、近くても重ならないようにする。端では向きを入れ替える
-  // parts は [種類, Lv]。2つが端で近いときは1つの目印にまとめる
+  // parts は [種類, Lv]。2つが端で近いときは1つの目印にまとめる。Lv が null なら▼だけ
   const mark = (pos, parts, leftSide) => {
     const left = pos < 14 ? false : pos > 86 ? true : leftSide;
-    const nums = parts.flatMap(([, lv], i) => [i ? "・" : null, h("span", { text: String(lv) })]);
+    const nums = parts.flatMap(([, lv], i) => lv === null ? [] : [i ? "・" : null, h("span", { text: String(lv) })]);
     const arrow = h("span", { class: parts[parts.length - 1][0], text: "▼" });
     marks.push(h("span", { class: "mark", style: `${left ? "right" : "left"}:calc(${(left ? 100 - pos : pos).toFixed(2)}% - .45em)` },
       ...(left ? [...nums, arrow] : [arrow, ...nums])));
   };
   const boost = boostLv && boostLv < r.targetLv ? ["boost", boostLv] : null;
   const stop = !c.reached && g.usedAt > 0 ? ["stop", c.sim.endLv] : null;
-  if (boost && stop && boost[1] === stop[1]) mark(g.usedAt, [stop], false); // 同じLvは1つだけ
+  if (boost && stop && boost[1] === stop[1]) {
+    // 同じLvは数字を1回だけ。境目に「59▼」、止まる位置には▼だけを出す(ほぼ重なるときは1つ)
+    if (g.usedAt - g.boostAt < 4) mark(g.usedAt, [stop], false);
+    else {
+      mark(g.boostAt, [boost], true);
+      mark(g.usedAt, [["stop", null]], false);
+    }
+  }
   else if (boost && stop && g.usedAt - g.boostAt < 16 && (g.boostAt < 14 || g.usedAt > 86)) mark(g.usedAt, [boost, stop], false);
   else {
     if (boost) mark(g.boostAt, [boost], true);
