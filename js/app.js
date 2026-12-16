@@ -44,7 +44,7 @@ const int = (v, min, max, fb = min) => {
   return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : fb;
 };
 function newRow(o = {}) {
-  return { id: uid(), name: "", nick: "", candyType: "", expType: 600, nature: "neutral", startLv: 1, targetLv: 30, boost: 0, mini: 0, normal: 0, owned: null, evo: false, evoCost: 0, boostUntil: null, ...o };
+  return { id: uid(), name: "", nick: "", candyType: "", expType: 600, nature: "neutral", startLv: 1, targetLv: 30, boost: 0, mini: 0, normal: 0, owned: null, evo: false, evoCost: 0, boostUntil: null, follow: false, ...o };
 }
 function sanitize(raw) {
   const d = defaults();
@@ -76,6 +76,7 @@ function sanitize(raw) {
       evo: r.evo === true,
       evoCost: int(r.evoCost, 0, 9999, 0),
       boostUntil: r.boostUntil === null || r.boostUntil === undefined ? null : int(r.boostUntil, 0, DEFAULT_CAP, 0),
+      follow: r.follow === true,
     })
   );
   harmonizeOwned(d.rows);
@@ -175,6 +176,24 @@ function applyPreset(r, mode) {
   r.boost = counts.boost;
   r.mini = counts.mini;
   r.normal = counts.normal;
+  r.follow = false;
+}
+// 使う数を、今の所持アメ・Lv・並び順に合わせて入れ直す。通常アメは手入力できないので常に自動。
+// アメブは「Lv○○まで」を選んだ行だけ追従させる(follow)。おまかせ配分の後は、決めた個数のまま
+function syncPlan(r) {
+  const kind = state.settings.boostKind;
+  const args = { startLv: r.startLv, expType: r.expType, nature: r.nature, shardMult: shardMult() };
+  const room = usable(r);
+  if (r.follow && r.boostUntil !== null) {
+    const count = engine.preset({ ...args, targetLv: Math.min(r.boostUntil, r.targetLv), mode: "boostMax", boostKind: kind }).counts[kind];
+    r.boost = 0;
+    r.mini = 0;
+    r[kind] = Math.min(count, room);
+  }
+  // 所持アメが未入力で何も決めていない行は「未設定」のままにする
+  if ((r.owned === null || r.owned === undefined) && r.boost + r.mini + r.normal === 0 && r.boostUntil === null) return;
+  const short = engine.gap({ ...args, targetLv: r.targetLv, plan: { boost: r.boost, mini: r.mini, normal: 0 } }).short;
+  r.normal = Math.max(0, Math.min(short, room - r.boost - r.mini));
 }
 
 // ---------- 画面: 行 ----------
@@ -268,9 +287,14 @@ function openSettings(row) {
   const start = numInput(row, "startLv", 1, DEFAULT_CAP);
   const owned = h("input", { type: "number", inputmode: "numeric", min: 0, max: 9999, placeholder: "未入力" });
   owned.value = row.owned ?? "";
-  owned.addEventListener("input", () => { setPool(row, owned.value === "" ? null : int(owned.value, 0, 9999, 0)); refresh(); });
+  let before = null; // 入力を始める前のアメブの数
+  owned.addEventListener("input", () => {
+    before?.forEach(([x, boost, mini]) => Object.assign(x, { boost, mini }));
+    setPool(row, owned.value === "" ? null : int(owned.value, 0, 9999, 0));
+    refresh();
+  });
   owned.addEventListener("change", () => { owned.value = row.owned ?? ""; });
-  owned.addEventListener("focus", () => owned.select());
+  owned.addEventListener("focus", () => { before = state.rows.map((x) => [x, x.boost, x.mini]); owned.select(); });
   const shared = state.rows.filter((x) => familyKey(x) === familyKey(row)).length;
 
   const evo = h("input", { type: "checkbox" });
@@ -536,6 +560,7 @@ function natureSelect(r) {
 }
 function setBoostUntil(r, until) {
   r.boostUntil = until;
+  r.follow = until !== null;
   const kind = state.settings.boostKind;
   const args = { startLv: r.startLv, expType: r.expType, nature: r.nature, shardMult: shardMult() };
   const limit = until === null ? null : Math.min(until, r.targetLv);
@@ -557,7 +582,8 @@ const boostSpan = (t) => h("span", { class: t.over ? "boostsum over" : "boostsum
 function refresh() {
   for (const r of state.rows) {
     const changed = clampPlan(r);
-    if (changed) flash(r, changed);
+    if (changed && !$("#rowDialog").open) flash(r, changed); // 設定を入力している途中の値では知らせない
+    syncPlan(r); // 上の行から順に決める(同じ系統は上の行が使った残りになる)
   }
   const rowsCalc = state.rows.map((r) => ({ r, c: compute(r) }));
   const alloc = allocate(rowsCalc.map((x) => x.c.sim.shards.total), state.settings.ownedShards);
@@ -697,7 +723,7 @@ function runAutoPlan() {
     ownedShards: state.settings.ownedShards, boostCap: state.settings.boostCap,
     boostKind: state.settings.boostKind, shardMult: shardMult(), boostMode: state.settings.boostMode,
   });
-  state.rows.forEach((r, i) => Object.assign(r, plans[i]));
+  state.rows.forEach((r, i) => Object.assign(r, plans[i], { follow: false }));
   logEv("おまかせ配分", { rows: state.rows.length });
   renderRows();
 }
